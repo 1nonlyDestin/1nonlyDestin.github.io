@@ -175,7 +175,8 @@
   }
 
   function card(p) {
-    return '<li><a class="project-card" href="' + SSP.url("games/project.html?id=" + encodeURIComponent(p.slug)) + '">' +
+    var href = p.playDirect && p.playUrl ? esc(p.playUrl) + '" target="_blank" rel="noopener' : SSP.url("games/project.html?id=" + encodeURIComponent(p.slug));
+    return '<li><a class="project-card" href="' + href + '">' +
       '<span class="project-card__thumb"><img src="' + SSP.url(p.thumbSmall) + '" srcset="' + SSP.url(p.thumbSmall) + " 480w, " + SSP.url(p.thumb) +
       ' 800w" sizes="(min-width: 900px) 30vw, (min-width: 600px) 45vw, 92vw" width="800" height="561" loading="lazy" alt="' + esc(p.title) + ' key art"></span>' +
       '<span class="project-card__body"><span class="project-card__title">' + esc(p.title) + "</span>" +

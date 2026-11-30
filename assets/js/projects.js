@@ -53,8 +53,10 @@ window.PROJECTS = [
     featured: true,
     thumb: "assets/img/projects/bow-and-arrow.webp",
     thumbSmall: "assets/img/projects/bow-and-arrow-480.webp",
-    // Filled in later on the detail page
-    playUrl: "",
+    // Plays on fawesome.tv (that site can't be embedded). playDirect: every
+    // card for this game opens the game itself in a new tab.
+    playUrl: "https://fawesome.tv/games/1913/bowandarrow",
+    playDirect: true,
     videoUrl: "",
     screenshots: []
   },

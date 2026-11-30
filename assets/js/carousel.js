@@ -13,7 +13,7 @@
   function cardHTML(p, root, clone) {
     var t = clone ? ' tabindex="-1"' : "";
     return '<li class="carousel__slide"' + (clone ? ' aria-hidden="true" data-clone' : "") + ">" +
-      '<a class="project-card" href="' + root + "games/project.html?id=" + encodeURIComponent(p.slug) + '"' + t + ">" +
+      '<a class="project-card" href="' + (p.playDirect && p.playUrl ? p.playUrl + '" target="_blank" rel="noopener' : root + "games/project.html?id=" + encodeURIComponent(p.slug)) + '"' + t + ">" +
         '<span class="project-card__thumb">' +
           '<img src="' + root + p.thumbSmall + '" srcset="' + root + p.thumbSmall + " 480w, " + root + p.thumb + ' 800w"' +
           ' sizes="(min-width: 1100px) 22vw, (min-width: 700px) 40vw, 80vw" width="800" height="561" loading="lazy" decoding="async" alt="' +

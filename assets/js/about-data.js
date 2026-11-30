@@ -131,7 +131,7 @@ window.ABOUT = {
   // Projects. With an image the card links to its detail page; without one it shows a placeholder.
   projects: {
     professional: [
-      { title: "Bow & Arrow", image: "assets/img/projects/bow-and-arrow-480.webp", href: "games/project.html?id=bow-and-arrow" },
+      { title: "Bow & Arrow", image: "assets/img/projects/bow-and-arrow-480.webp", href: "https://fawesome.tv/games/1913/bowandarrow" },
       { title: "Wisp", image: "assets/img/projects/wisp-480.webp", href: "games/project.html?id=wisp" },
       { title: "Sol", image: "assets/img/projects/sol-480.webp", href: "games/project.html?id=sol" },
       { title: "Cannon Clash" },
