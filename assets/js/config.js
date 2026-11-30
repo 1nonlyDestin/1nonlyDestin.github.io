@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   // Path to the resume PDF, relative to the site root,
   // e.g. "assets/docs/Sumit-SP-Resume.pdf". Leave empty until the file exists —
   // the Download Resume button is shown as unavailable while this is empty.
-  resumeUrl: "",
+  resumeUrl: "assets/docs/Sumit-SP-Resume.pdf",
 
   // Portfolio reel (video file path or YouTube/Vimeo URL). The
   // "View Portfolio Reel" button only appears when this is set.
