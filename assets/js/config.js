@@ -6,7 +6,7 @@ window.SITE_CONFIG = {
 
   // Contact email. When set, every "Contact" / "Get in Touch" button opens a
   // mailto: link. When empty, they go to the Contact page instead.
-  email: "rogsumit@gamil.com",
+  email: "sumitsp.cell@gmail.com",
 
   // Path to the resume PDF, relative to the site root,
   // e.g. "assets/docs/Sumit-SP-Resume.pdf". Leave empty until the file exists —
