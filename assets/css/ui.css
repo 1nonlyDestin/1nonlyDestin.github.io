@@ -1,0 +1,106 @@
+/* ==========================================================================
+   UI Design page (ui/index.html). Shares .pd-section / .video / .lightbox
+   from pages.css.
+   ========================================================================== */
+.pd-jump--center { justify-content: center; margin-top: 26px; }
+
+.ui-portal { max-width: 980px; margin: 0 auto; }
+
+.ui-group { margin-top: 34px; }
+.ui-group:first-of-type { margin-top: 0; }
+.ui-group__title { margin-bottom: 14px; font-size: 20px; font-weight: 600; }
+.ui-group__count { margin-left: 4px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+.ui-kit {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 14px;
+}
+.ui-tile--wide { grid-column: span 2; }
+.ui-tile__btn {
+  display: flex; flex-direction: column;
+  width: 100%; height: 100%;
+  padding: 0;
+  border: 1px solid rgba(140, 205, 230, 0.2);
+  border-radius: 16px;
+  background: var(--panel);
+  color: inherit; font: inherit; text-align: left;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.ui-tile__btn:hover, .ui-tile__btn:focus-visible { border-color: var(--cyan); }
+.ui-tile__stage {
+  display: grid; place-items: center;
+  height: 150px; padding: 16px;
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 50%, rgba(130, 185, 230, 0.22), rgba(130, 185, 230, 0) 72%),
+    linear-gradient(180deg, rgba(30, 60, 100, 0.5), rgba(8, 20, 38, 0.85));
+}
+.ui-tile__stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.ui-tile__title { padding: 10px 12px 12px; font-size: 14px; font-weight: 500; }
+
+.ui-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  margin-bottom: 34px;
+}
+.ui-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  background: var(--panel);
+}
+.ui-pair__img {
+  display: grid; place-items: center;
+  height: 110px; padding: 8px;
+  border: 0; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: zoom-in;
+}
+.ui-pair__img:hover, .ui-pair__img:focus-visible { background: rgba(51, 214, 236, 0.1); }
+.ui-pair__img img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.ui-pair__arrow { width: 22px; height: 22px; color: var(--cyan); }
+.ui-pair__arrow svg { width: 100%; height: 100%; }
+.ui-pair__label { grid-column: 1 / -1; margin-top: 4px; font-size: 14px; font-weight: 500; text-align: center; color: var(--text-muted); }
+
+.ui-app {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.ui-app__btn {
+  display: block; width: 100%;
+  padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; text-align: center;
+  cursor: zoom-in;
+}
+.ui-app__btn img {
+  display: block; width: 100%; height: auto;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
+  transition: border-color 0.2s;
+}
+.ui-app__btn:hover img, .ui-app__btn:focus-visible img { border-color: var(--cyan); }
+.ui-app__title { display: block; margin-top: 10px; font-size: 16px; font-weight: 500; }
+
+/* lightbox: pieces sit on the glow; tall app screens scroll inside */
+.lightbox--ui .lightbox__media { display: grid; place-items: center; }
+.lightbox--ui .lightbox__media img { width: auto; height: auto; max-width: 86%; max-height: 86%; object-fit: contain; }
+.lightbox--ui .lightbox__media.is-tall { display: block; overflow-y: auto; background: #111; }
+.lightbox--ui .lightbox__media.is-tall img { display: block; width: min(100%, 460px); max-width: none; max-height: none; margin: 0 auto; }
+
+@media (max-width: 900px) {
+  .ui-app { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .ui-kit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ui-tile__stage { height: 120px; padding: 12px; }
+  .ui-tile__title { font-size: 13px; }
+  .ui-pair__img { height: 90px; }
+}

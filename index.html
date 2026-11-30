@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sumit S P — Game Designer, Visual Artist &amp; Creative Technologist</title>
+  <meta name="description" content="Portfolio of Sumit S P — a multidisciplinary creative with 10+ years of experience in visual design, animation and interactive experiences.">
+  <meta name="theme-color" content="#0f2a4d">
+  <link rel="icon" href="assets/img/ui/logo-mark.webp" type="image/webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap">
+
+  <link rel="preload" as="image" href="assets/img/portrait/portrait.webp" imagesrcset="assets/img/portrait/portrait-640.webp 640w, assets/img/portrait/portrait.webp 1030w" imagesizes="(min-width: 1100px) 54vw, 80vw">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="home" data-root="">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Parallax environment (decorative) -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__layer scene__layer--far" data-parallax="0.42" data-anchor="top" data-pointer="10">
+      <div class="scene__frame">
+        <img class="scene__img" src="assets/img/bg/bg-far-1280.webp"
+             srcset="assets/img/bg/bg-far-768.webp 768w, assets/img/bg/bg-far-1280.webp 1280w, assets/img/bg/bg-far.webp 1920w"
+             sizes="100vw" width="1920" height="3000" alt="" decoding="async" fetchpriority="high">
+        <div class="scene__rays">
+          <img class="rays__glow" src="assets/img/bg/rays.webp" width="960" height="568" alt="" decoding="async">
+          <div class="rays__sweep"><img src="assets/img/bg/rays.webp" width="960" height="568" alt="" decoding="async"></div>
+        </div>
+      </div>
+    </div>
+    <canvas class="scene__particles scene__particles--back" data-particles="back"></canvas>
+    <div class="scene__layer scene__layer--mid" data-parallax="0.16" data-anchor="bottom" data-pointer="26">
+      <img class="scene__img" src="assets/img/bg/bg-mid-1280.webp"
+           srcset="assets/img/bg/bg-mid-768.webp 768w, assets/img/bg/bg-mid-1280.webp 1280w, assets/img/bg/bg-mid.webp 1920w"
+           sizes="(max-width: 699px) 180vw, 100vw" width="1920" height="2668" alt="" decoding="async" loading="lazy">
+    </div>
+    <div class="scene__layer scene__layer--fog" data-parallax="0.06" data-anchor="bottom" data-pointer="32">
+      <div class="scene__frame"><img class="scene__img" src="assets/img/bg/bg-fog.webp" width="384" height="600" alt="" decoding="async"></div>
+    </div>
+    <canvas class="scene__particles scene__particles--front" data-particles="front"></canvas>
+  </div>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero__content">
+        <p class="hero__eyebrow"><span class="hero__role">Game Designer</span> <span class="hero__role">Visual Artist</span> <span class="hero__role">Creative Technologist</span></p>
+        <h1 class="hero__name" id="hero-name">SUMIT S P</h1>
+        <p class="hero__intro">A multidisciplinary creative with 10+ years of experience in visual design, animation and interactive experience.<br class="br-desktop"> I design and build engaging games by blending<br class="br-desktop"> art, design, and AI-assisted development.</p>
+
+        <ul class="skills" aria-label="Skills">
+          <li class="skill">
+            <span class="icon-anim" tabindex="0" data-sprite="assets/img/sprites/skill-game-design.webp" data-duration="1700" style="--frame:204">
+              <img class="icon-anim__static" src="assets/img/icons/skill-game-design.webp" alt="" width="118" height="73">
+            </span>
+            <span class="skill__label">Game Design</span>
+          </li>
+          <li class="skill">
+            <span class="icon-anim" tabindex="0" data-sprite="assets/img/sprites/skill-art.webp" data-duration="1700" style="--frame:182">
+              <img class="icon-anim__static" src="assets/img/icons/skill-art.webp" alt="" width="103" height="85">
+            </span>
+            <span class="skill__label">Art &amp; Animation</span>
+          </li>
+          <li class="skill">
+            <span class="icon-anim" tabindex="0" data-sprite="assets/img/sprites/skill-dev.webp" data-duration="1700" style="--frame:200">
+              <img class="icon-anim__static" src="assets/img/icons/skill-dev.webp" alt="" width="99" height="75">
+            </span>
+            <span class="skill__label">Development</span>
+          </li>
+          <li class="skill">
+            <span class="icon-anim" tabindex="0" data-sprite="assets/img/sprites/skill-uiux.webp" data-duration="1700" style="--frame:176">
+              <img class="icon-anim__static" src="assets/img/icons/skill-uiux.webp" alt="" width="87" height="93">
+            </span>
+            <span class="skill__label">UI / UX</span>
+          </li>
+        </ul>
+
+        <div class="hero__actions">
+          <!-- Rendered by home.js from SITE_CONFIG.resumeUrl -->
+          <a class="btn btn--primary" id="resume-btn" href="#" role="button">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Download Resume</span>
+          </a>
+          <!-- Shown only when SITE_CONFIG.reelUrl is set -->
+          <a class="btn btn--outline" id="reel-btn" href="#" hidden>
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span>View Portfolio Reel</span>
+          </a>
+        </div>
+        <p class="hero__note" id="resume-note" hidden>Resume PDF not added yet</p>
+      </div>
+
+      <div class="hero__portrait">
+        <img src="assets/img/portrait/portrait.webp"
+             srcset="assets/img/portrait/portrait-640.webp 640w, assets/img/portrait/portrait.webp 1030w"
+             sizes="(min-width: 1100px) 54vw, 80vw"
+             width="1030" height="1066" alt="Portrait of Sumit S P" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section class="section featured" aria-labelledby="featured-title">
+      <header class="section-head">
+        <h2 class="section-title" id="featured-title">
+          <img class="section-title__swoosh" src="assets/img/ui/swoosh-left.webp" alt="" width="188" height="95">
+          <span>Featured Projects</span>
+          <img class="section-title__swoosh" src="assets/img/ui/swoosh-right.webp" alt="" width="181" height="95">
+        </h2>
+        <p class="section-sub">A selection of my game projects and prototypes</p>
+      </header>
+
+      <div class="carousel" data-carousel>
+        <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Previous project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="carousel__viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects — use left and right arrow keys to browse">
+          <ul class="carousel__track"></ul>
+        </div>
+        <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Next project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
+      </div>
+
+      <div class="featured__more">
+        <a class="btn btn--outline btn--sm" href="games/index.html">
+          <span>View All Projects</span>
+          <svg class="btn__icon btn__icon--after" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m0 0l-6-6m6 6l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- MY PROCESS -->
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <header class="section-head">
+        <h2 class="section-title" id="process-title">
+          <img class="section-title__swoosh" src="assets/img/ui/swoosh-left.webp" alt="" width="188" height="95" loading="lazy">
+          <span>My Process</span>
+          <img class="section-title__swoosh" src="assets/img/ui/swoosh-right.webp" alt="" width="181" height="95" loading="lazy">
+        </h2>
+        <p class="section-sub">From concept to a playable experience</p>
+      </header>
+
+      <div class="process__band">
+        <ol class="process__list" data-sequence>
+          <li class="process__step">
+            <span class="icon-anim" tabindex="0" data-sprite="assets/img/sprites/process-concept.webp" style="--frame:174">
+              <img class="icon-anim__static" src="assets/img/icons/process-concept.webp" alt="" width="88" height="127" loading="lazy">
+            </span>
+            <span class="process__label">Concept</span>
+          </li>
+          <li class="process__step">
+            <span class="icon-anim" tabindex="0" data-sprite="assets/img/sprites/process-design.webp" style="--frame:180">
+              <img class="icon-anim__static" src="assets/img/icons/process-design.webp" alt="" width="92" height="107" loading="lazy">
+            </span>
+            <span class="process__label">Design</span>
+          </li>
+          <li class="process__step">
+            <span class="icon-anim" tabindex="0" data-sprite="assets/img/sprites/process-art.webp" style="--frame:174">
+              <img class="icon-anim__static" src="assets/img/icons/process-art.webp" alt="" width="121" height="111" loading="lazy">
+            </span>
+            <span class="process__label">Art &amp; Assets</span>
+          </li>
+          <li class="process__step">
+            <span class="icon-anim" tabindex="0" data-sprite="assets/img/sprites/process-dev.webp" style="--frame:196">
+              <img class="icon-anim__static" src="assets/img/icons/process-dev.webp" alt="" width="107" height="81" loading="lazy">
+            </span>
+            <span class="process__label">Development</span>
+          </li>
+          <li class="process__step">
+            <!-- No sprite sheet supplied yet: CSS motion on the static icon -->
+            <span class="icon-anim" tabindex="0" data-motion="assemble">
+              <img class="icon-anim__static" src="assets/img/icons/process-testing.webp" alt="" width="134" height="85" loading="lazy">
+            </span>
+            <span class="process__label">Testing</span>
+          </li>
+          <li class="process__step">
+            <span class="icon-anim" tabindex="0" data-motion="launch">
+              <img class="icon-anim__static" src="assets/img/icons/process-publish.webp" alt="" width="110" height="110" loading="lazy">
+            </span>
+            <span class="process__label">Publish</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section cta" aria-labelledby="cta-title" data-reveal-sequence>
+      <h2 class="cta__title" id="cta-title">
+        <span class="cta__line cta__line--1">Let’s Build</span>
+        <span class="cta__line cta__line--2">Something <img class="cta__great" src="assets/img/ui/great.webp" alt="Great" width="391" height="175" loading="lazy"></span>
+      </h2>
+      <p class="cta__text">Open to opportunities, collaborations, and exciting game projects.</p>
+      <div class="cta__action">
+        <a class="btn btn--primary" data-contact href="contact/index.html">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.8 6.5L12 13l8.2-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>Get in Touch</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/particles.js"></script>
+  <script src="assets/js/sprite.js"></script>
+  <script src="assets/js/carousel.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

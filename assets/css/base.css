@@ -1,0 +1,465 @@
+/* ==========================================================================
+   Base: tokens, reset, header/navigation, buttons, parallax scene, footer.
+   Shared by every page.
+   ========================================================================== */
+
+:root {
+  /* Colours sampled from the homepage design */
+  --cyan: #33d6ec;
+  --cyan-strong: #22c7e6;
+  --cyan-soft: rgba(51, 214, 236, 0.14);
+  --ink: #06121f;
+  --white: #ffffff;
+  --text: #f2f6fa;
+  --text-muted: #d4dfea;
+  --deep: #10294a;          /* page fallback behind the artwork */
+  --panel: rgba(3, 10, 20, 0.6);
+  --header-bg: rgba(0, 0, 0, 0.4);
+  --header-line: rgba(140, 205, 230, 0.35);
+
+  --font-sans: "Lexend", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /*
+   * Design scale: 1 design pixel of the 1920px reference.
+   * Desktop layouts are sized with calc(N * var(--s)) so the composition
+   * stays faithful to the reference; tablet/mobile use their own layouts.
+   */
+  --s: clamp(0.56px, calc(100vw / 1920), 1.2px);
+  --header-h: max(56px, calc(76 * var(--s)));
+  --gutter: clamp(16px, calc(50 * var(--s)), 64px);
+  --radius: 999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  position: relative;
+  min-height: 100vh;
+  background: var(--deep);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden; /* fallback for older Safari */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+body.no-scroll { overflow: hidden; }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  padding: 10px 16px; border-radius: 8px;
+  background: var(--cyan); color: var(--ink); font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+main, .site-footer { position: relative; z-index: 1; }
+
+/* ---------------------------------------------------------------- scene
+ * Back to front: far (sky, forest, light rays) -> back particles -> stones
+ * -> fog -> front particles. Page content (z-index 1) sits above all of it.
+ */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--deep);
+}
+.scene__layer {
+  position: absolute;
+  inset: -16px -40px;          /* overscan so pointer parallax never shows an edge */
+  container-type: size;
+  will-change: transform;
+}
+.scene__img { display: block; max-width: none; user-select: none; }
+
+/* Same "cover" box for every full-page layer so far, rays and fog stay aligned */
+.scene__frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  aspect-ratio: 1920 / 3000;
+  transform: translateX(-50%);
+}
+@supports (width: 1cqh) {
+  .scene__frame { width: max(100cqw, 64cqh); }
+}
+.scene__frame > .scene__img { width: 100%; height: 100%; }
+
+.scene__layer--mid .scene__img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 699px) {
+  /* Keep the rocks a natural size on narrow screens instead of shrinking them */
+  .scene__layer--mid .scene__img { width: 180%; left: -40%; }
+}
+
+/* Light rays: copies of the rays already in the far layer, screened on top so
+   they softly brighten and shimmer, then settle back to the original. */
+.scene__rays {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1920 / 1136;
+  mix-blend-mode: screen;
+}
+.scene__rays img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.rays__glow { opacity: 0; }
+.rays__sweep {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  -webkit-mask-image: repeating-linear-gradient(125deg, transparent 0 4%, #000 8% 11%, transparent 15% 19%, #000 21% 22%, transparent 25% 30%);
+          mask-image: repeating-linear-gradient(125deg, transparent 0 4%, #000 8% 11%, transparent 15% 19%, #000 21% 22%, transparent 25% 30%);
+}
+.rays__sweep img { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rays__glow { animation: rays-breathe 9s ease-in-out infinite; }
+  .rays__sweep { animation: rays-sweep 7s ease-in-out infinite alternate, rays-flicker 5.3s ease-in-out infinite 1.2s; }
+  .rays__sweep img { animation: rays-counter 7s ease-in-out infinite alternate; }
+}
+@keyframes rays-breathe {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 0.55; }
+}
+@keyframes rays-flicker {
+  0%, 100% { opacity: 0.05; }
+  45%      { opacity: 0.7; }
+  60%      { opacity: 0.45; }
+}
+@keyframes rays-sweep   { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+@keyframes rays-counter { from { transform: translateX(5%); }  to { transform: translateX(-5%); } }
+
+/* Long pages: sky, rays and fog stay behind the viewport and pan through the
+   artwork while scrolling; the stones sit at the bottom of the page. */
+.scene--long .scene__layer--far,
+.scene--long .scene__layer--fog {
+  position: fixed;
+  top: -16px;
+  bottom: auto;
+  height: calc(100vh + 32px);
+}
+
+/* Ambient particles (drawn by particles.js) */
+.scene__particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- header */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-h);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-line);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.3s ease;
+}
+.site-header.is-scrolled { background: rgba(2, 10, 22, 0.72); }
+
+.site-header__bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(10px, calc(12 * var(--s)), 24px) 0 clamp(12px, calc(12 * var(--s)), 24px);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--s));
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo__mark { width: max(34px, calc(62 * var(--s))); height: auto; }
+.logo__text {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: max(17px, calc(29 * var(--s)));
+  letter-spacing: 0.01em;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.nav { display: flex; align-items: center; height: 100%; flex: 1; }
+.nav__panel {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  flex: 1;
+}
+.nav__list {
+  display: flex;
+  height: 100%;
+  margin-left: calc(168 * var(--s));
+  gap: calc(47 * var(--s));
+}
+.nav__list li { height: 100%; }
+.nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 calc(14 * var(--s));
+  font-size: max(14px, calc(28 * var(--s)));
+  font-weight: 500;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: calc(8 * var(--s));
+  height: max(3px, calc(5 * var(--s)));
+  border-radius: 3px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+.nav__link:hover { color: var(--cyan); }
+.nav__link:hover::after { transform: scaleX(0.5); opacity: 0.6; }
+.nav__link.is-current { color: var(--cyan); background: linear-gradient(to top, var(--cyan-soft), transparent 85%); }
+.nav__link.is-current::after { transform: scaleX(1); opacity: 1; }
+
+.btn--nav {
+  margin-left: auto;
+  min-height: max(36px, calc(56 * var(--s)));
+  padding: 0 calc(30 * var(--s));
+  gap: calc(14 * var(--s));
+  border-radius: max(6px, calc(10 * var(--s)));
+  border: 2px solid var(--cyan);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--white);
+  font-size: max(14px, calc(26 * var(--s)));
+  font-weight: 400;
+}
+.btn--nav:hover, .btn--nav.is-current { background: var(--cyan-soft); color: var(--cyan); }
+.btn--nav .btn__icon { width: 1.05em; height: 1.05em; }
+
+.nav__toggle { display: none; }
+
+@media (max-width: 1099px) and (min-width: 900px) {
+  .nav__list { margin-left: 3vw; gap: 0.6vw; }
+}
+
+/* Mobile navigation */
+@media (max-width: 899px) {
+  .site-header { height: 60px; --header-h: 60px; }
+  .nav { justify-content: flex-end; flex: 0; }
+  .nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px; height: 48px;
+    border: 0; border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .nav__toggle-bars,
+  .nav__toggle-bars::before,
+  .nav__toggle-bars::after {
+    display: block;
+    width: 24px; height: 2px;
+    border-radius: 2px;
+    background: var(--white);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  .nav__toggle-bars { position: relative; }
+  .nav__toggle-bars::before, .nav__toggle-bars::after { content: ""; position: absolute; left: 0; }
+  .nav__toggle-bars::before { top: -7px; }
+  .nav__toggle-bars::after { top: 7px; }
+  .is-menu-open .nav__toggle-bars { background: transparent; }
+  .is-menu-open .nav__toggle-bars::before { transform: translateY(7px) rotate(45deg); }
+  .is-menu-open .nav__toggle-bars::after { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav__panel {
+    position: fixed;
+    top: 60px; left: 0; right: 0;
+    height: auto;
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 16px 24px;
+    background: rgba(4, 14, 28, 0.97);
+    border-bottom: 1px solid var(--header-line);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
+  }
+  .is-menu-open .nav__panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .nav__list { flex-direction: column; height: auto; margin: 0; gap: 2px; }
+  .nav__link {
+    height: 52px;
+    padding: 0 12px;
+    font-size: 18px;
+    border-radius: 8px;
+  }
+  .nav__link::after { left: 12px; right: auto; width: 28px; bottom: 8px; transform-origin: left; }
+  .nav__link.is-current { background: var(--cyan-soft); }
+  .btn--nav { margin: 14px 0 0; min-height: 50px; justify-content: center; font-size: 17px; padding: 0 20px; gap: 10px; }
+  .site-header.is-menu-open { background: rgba(4, 14, 28, 0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__panel, .nav__toggle-bars, .nav__toggle-bars::before, .nav__toggle-bars::after { transition: none !important; }
+}
+
+/* ---------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn__icon { width: 1.1em; height: 1.1em; flex-shrink: 0; }
+
+.btn--primary {
+  min-height: max(48px, calc(86 * var(--s)));
+  padding: 0 max(22px, calc(56 * var(--s)));
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #4fe3f5 0%, #22c9e8 100%);
+  color: var(--ink);
+  font-size: max(16px, calc(29 * var(--s)));
+  font-weight: 600;
+  box-shadow: 0 0 0 2px rgba(130, 240, 255, 0.35) inset;
+}
+.btn--primary:hover { background: linear-gradient(180deg, #6ae9f8 0%, #35d2ee 100%); transform: translateY(-1px); }
+
+.btn--outline {
+  min-height: max(48px, calc(86 * var(--s)));
+  padding: 0 max(22px, calc(56 * var(--s)));
+  border-radius: var(--radius);
+  border: 3px solid var(--cyan);
+  background: rgba(2, 16, 28, 0.7);
+  color: var(--white);
+  font-size: max(16px, calc(29 * var(--s)));
+  font-weight: 400;
+}
+.btn--outline:hover { background: rgba(10, 40, 60, 0.85); color: var(--cyan); }
+
+.btn.is-unavailable {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: saturate(0.6);
+}
+.btn.is-unavailable:hover { transform: none; }
+
+/* ---------------------------------------------------------------- footer */
+.site-footer {
+  padding: 18px var(--gutter) 22px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(230, 240, 250, 0.7);
+}
+
+/* ---------------------------------------------------------------- animated icons
+   Sprite-sheet icons (sprite.js), shared by the homepage and About. */
+.icon-anim {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  border-radius: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+.icon-anim__static {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+.icon-anim__sprite {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--frame, 180) * var(--s));
+  height: calc(var(--frame, 180) * var(--s));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.icon-anim__frame {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 400% 300%;
+}
+.icon-anim__frame + .icon-anim__frame { opacity: 0; }
+.icon-anim.has-sprite .icon-anim__static { visibility: hidden; }
+
+/* CSS motion for icons without a sprite sheet (Testing, Publish) */
+@media (prefers-reduced-motion: no-preference) {
+  .icon-anim[data-motion].is-primed .icon-anim__static { opacity: 0; }
+  .icon-anim[data-motion="launch"].is-playing .icon-anim__static { animation: rocket-launch 0.9s cubic-bezier(.3,.7,.3,1) both; }
+  .icon-anim[data-motion="assemble"].is-playing .icon-anim__static { animation: pad-assemble 0.7s cubic-bezier(.3,.8,.3,1.2) both; }
+}
+@keyframes rocket-launch {
+  0%   { transform: translate(0, 0); opacity: 1; }
+  35%  { transform: translate(18%, -28%); opacity: 0; }
+  36%  { transform: translate(-14%, 22%); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes pad-assemble {
+  0%   { transform: scale(0.75); opacity: 0; }
+  60%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}

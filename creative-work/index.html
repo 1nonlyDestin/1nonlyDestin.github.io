@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creative Work — Sumit S P</title>
+  <meta name="description" content="Illustration, photo manipulation, sketches, photography and digital marketing work by Sumit S P.">
+  <meta name="theme-color" content="#0f2a4d">
+  <link rel="icon" href="../assets/img/ui/logo-mark.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/creative.css">
+</head>
+<body data-page="creative-work" data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scene scene--long" aria-hidden="true">
+    <div class="scene__layer scene__layer--far" data-pan="1" data-pointer="10">
+      <div class="scene__frame">
+        <img class="scene__img" src="../assets/img/bg/bg-far-1280.webp"
+             srcset="../assets/img/bg/bg-far-768.webp 768w, ../assets/img/bg/bg-far-1280.webp 1280w, ../assets/img/bg/bg-far.webp 1920w"
+             sizes="100vw" width="1920" height="3000" alt="" decoding="async" fetchpriority="high">
+        <div class="scene__rays">
+          <img class="rays__glow" src="../assets/img/bg/rays.webp" width="960" height="568" alt="" decoding="async">
+          <div class="rays__sweep"><img src="../assets/img/bg/rays.webp" width="960" height="568" alt="" decoding="async"></div>
+        </div>
+      </div>
+    </div>
+    <canvas class="scene__particles scene__particles--back" data-particles="back"></canvas>
+    <div class="scene__layer scene__layer--mid" data-parallax="0.16" data-anchor="bottom" data-pointer="26">
+      <img class="scene__img" src="../assets/img/bg/bg-mid-1280.webp"
+           srcset="../assets/img/bg/bg-mid-768.webp 768w, ../assets/img/bg/bg-mid-1280.webp 1280w, ../assets/img/bg/bg-mid.webp 1920w"
+           sizes="(max-width: 699px) 180vw, 100vw" width="1920" height="2668" alt="" decoding="async" loading="lazy">
+    </div>
+    <div class="scene__layer scene__layer--fog" data-pan="1" data-pointer="32">
+      <div class="scene__frame"><img class="scene__img" src="../assets/img/bg/bg-fog.webp" width="384" height="600" alt="" decoding="async"></div>
+    </div>
+    <canvas class="scene__particles scene__particles--front" data-particles="front"></canvas>
+  </div>
+  <header class="site-header" id="site-header"></header>
+  <main id="main">
+    <div class="page-wrap cw-page">
+      <header class="page-hero">
+        <p class="page-hero__eyebrow">Sumit S P</p>
+        <h1 class="page-hero__title">Creative Work</h1>
+        <p class="page-hero__intro">Art, photography, sketches and branding work beyond games. Pick a category below.</p>
+      </header>
+
+      <nav class="cw-tabs" id="cw-jump" aria-label="Creative work categories">
+      </nav>
+
+      <div id="cw-gallery" class="cw-gallery">
+        <noscript><p class="page-note">This gallery needs JavaScript to show the artwork.</p></noscript>
+      </div>
+    </div>
+
+    <dialog class="lightbox lightbox--art" id="cw-lightbox" aria-describedby="lightbox-meta" aria-labelledby="lightbox-group">
+      <div class="lightbox__inner">
+        <button class="lightbox__close" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="lightbox__stage">
+          <button class="lightbox__nav lightbox__nav--prev" type="button" data-prev aria-label="Previous piece">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="lightbox__media"><img id="lightbox-img" alt=""></div>
+          <button class="lightbox__nav lightbox__nav--next" type="button" data-next aria-label="Next piece">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="lightbox__caption">
+          <p class="lightbox__group" id="lightbox-group"></p>
+          <h2 class="lightbox__title" id="lightbox-title"></h2>
+          <p class="lightbox__meta" id="lightbox-meta"></p>
+        </div>
+      </div>
+    </dialog>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/particles.js"></script>
+  <script src="../assets/js/creative-data.js"></script>
+  <script src="../assets/js/creative.js"></script>
+</body>
+</html>

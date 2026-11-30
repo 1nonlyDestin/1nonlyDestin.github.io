@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Creative Work page
+   ========================================================================== */
+
+.cw-page { width: min(1400px, 100% - 2 * var(--gutter)); }
+
+/* ---------------------------------------------------------------- category tabs */
+/* Groups sit side by side and wrap onto new lines on narrower screens;
+   nothing scrolls sideways, so every category is always visible. */
+.cw-tabs {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 28px auto 8px;
+  padding: 8px 14px 10px;
+  border: 1px solid rgba(140, 205, 230, 0.2);
+  border-radius: 18px;
+  background: rgba(16, 44, 74, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.cw-tabs__group { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.cw-tabs__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.cw-tabs__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.cw-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(140, 205, 230, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.cw-tab:hover { border-color: var(--cyan); }
+.cw-tab[aria-current] { background: var(--cyan); border-color: var(--cyan); color: var(--ink); }
+.cw-tab__count { font-size: 11px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- sections */
+.cw-section { margin-top: clamp(40px, 6vw, 72px); scroll-margin-top: calc(var(--header-h) + 16px); }
+.cw-section__head { text-align: center; margin-bottom: 26px; }
+.cw-section__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.22);
+}
+.cw-section__intro { max-width: 40em; margin: 8px auto 0; color: var(--text-muted); font-size: clamp(15px, 1.6vw, 17px); }
+
+.cw-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 34px 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.cw-subtitle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(51, 214, 236, 0.45), transparent);
+}
+
+/* ---------------------------------------------------------------- masonry */
+/* Columns keep every piece at its own proportions (nothing is cropped). */
+.cw-masonry { columns: 3 300px; column-gap: 18px; }
+.cw-masonry--small { columns: 4 220px; }
+.cw-item { break-inside: avoid; margin-bottom: 18px; }
+
+.cw-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(140, 205, 230, 0.16);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(4, 14, 28, 0.62);
+  color: var(--white);
+  text-align: left;
+  cursor: zoom-in;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.cw-card:hover { transform: translateY(-3px); border-color: rgba(51, 214, 236, 0.7); }
+.cw-card:focus-visible { outline-offset: 3px; }
+.cw-card img { display: block; width: 100%; height: auto; }
+.cw-card__caption { display: block; padding: 10px 12px 11px; font-size: 14px; font-weight: 500; color: var(--text); }
+
+/* Campaign series: wide strips across the full width */
+.cw-strips { display: grid; gap: 22px; }
+
+/* ---------------------------------------------------------------- before / after */
+/* one or more sliders in a row, sized by proportions so they share one height */
+.cw-featured {
+  display: flex;
+  gap: 18px;
+  max-width: min(100%, calc(var(--sum) * 440px));
+  margin: 0 auto 22px;
+}
+.cw-featured__item { flex: var(--ar) 1 0; min-width: 0; }
+.cw-compare {
+  position: relative;
+  border: 1px solid rgba(140, 205, 230, 0.16);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #05101d;
+  touch-action: pan-y;           /* vertical scroll still works on phones */
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cw-compare__frame { position: relative; display: block; aspect-ratio: var(--ratio); }
+.cw-compare__frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* both photos share the same proportions */
+  pointer-events: none;
+}
+.cw-compare__before { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+.cw-compare__handle {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--pos, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--white);
+  pointer-events: none;
+}
+.cw-compare__handle::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 36px; height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: rgba(3, 12, 22, 0.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+.cw-compare__tag {
+  position: absolute;
+  bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(3, 12, 22, 0.75);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.cw-compare__tag--before { left: 10px; }
+.cw-compare__tag--after { right: 10px; }
+.cw-compare__range {          /* keyboard and screen-reader control */
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.cw-compare:focus-within { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.cw-compare__expand {
+  position: absolute;
+  top: 10px; right: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(3, 12, 22, 0.75);
+  color: var(--white);
+  cursor: zoom-in;
+}
+.cw-compare__expand:hover { color: var(--cyan); }
+.cw-compare__expand svg { width: 20px; height: 20px; }
+.cw-compare__hint { display: block; padding: 10px 12px 11px; font-size: 14px; color: var(--text-muted); cursor: default; }
+
+/* ---------------------------------------------------------------- step by step */
+.cw-processes { display: flex; flex-wrap: wrap; gap: 26px 22px; margin-bottom: 10px; }
+.cw-process { flex: var(--sum) 1 calc(var(--sum) * 280px); min-width: 0; }
+.cw-process__title {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 700;
+  color: var(--white);
+}
+.cw-process__intro { margin: 2px 0 12px; color: var(--text-muted); font-size: 15px; }
+.cw-steps { display: flex; gap: 10px; }
+.cw-step { flex: var(--ar) 1 0; min-width: 0; }
+.cw-step__card { height: 100%; }
+.cw-step__num { color: var(--cyan); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- lightbox (art) */
+.lightbox--art .lightbox__media { background: none; }
+.lightbox--art .lightbox__media img {
+  width: min(100%, calc(var(--nw) * 2px));
+  height: min(100%, calc(var(--nh) * 2px));
+}
+.lightbox--art .lightbox__title:empty { display: none; }
+
+/* ---------------------------------------------------------------- small screens */
+@media (max-width: 699px) {
+  .cw-masonry, .cw-masonry--small { columns: 2; column-gap: 12px; }
+  .cw-item { margin-bottom: 12px; }
+  .cw-card { border-radius: 10px; }
+  .cw-card__caption, .cw-compare__hint { padding: 8px 10px 9px; font-size: 13px; }
+  .cw-strips { gap: 16px; }
+  .cw-featured { flex-direction: column; max-width: 520px; }
+  .cw-process { flex-basis: 100%; }
+  /* steps scroll sideways at a fixed height */
+  .cw-steps {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 6px;
+    scroll-padding: 0 var(--gutter);
+  }
+  .cw-step { flex: 0 0 calc(220px * var(--ar)); scroll-snap-align: start; }
+}
+@media (max-width: 699px) {
+  /* phones: each group is one line (label, then its tabs), and the bar
+     scrolls away with the page so it doesn't cover the gallery */
+  .cw-tabs {
+    position: static;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    margin-top: 22px;
+    padding: 10px 10px 12px;
+  }
+  .cw-tabs__group { flex-direction: row; align-items: center; gap: 8px; }
+  .cw-tabs__label { flex: 0 0 74px; font-size: 10px; }
+  .cw-tabs__list { justify-content: flex-start; }
+}
+@media (max-width: 520px) {
+  .cw-tabs__group { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .cw-tabs__label { flex: none; }
+  .cw-tab { min-height: 32px; padding: 0 10px; font-size: 13px; }
+  .cw-compare__tag { bottom: 6px; padding: 2px 7px; font-size: 10px; }
+  .cw-compare__tag--before { left: 6px; }
+  .cw-compare__tag--after { right: 6px; }
+  .cw-compare__expand { top: 6px; right: 6px; width: 34px; height: 34px; }
+}
