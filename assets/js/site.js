@@ -28,7 +28,7 @@
     url: function (path) { return ROOT + path; },
     reducedMotion: function () { return reducedMotionQuery.matches; },
     contactHref: function () {
-      return CONFIG.email ? "mailto:" + CONFIG.email : ROOT + "contact/index.html";
+      return ROOT + "contact/index.html";
     },
     /* Run cb once when el first enters the viewport. */
     onceInView: function (el, cb, options) {

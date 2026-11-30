@@ -253,9 +253,10 @@
   else if (page === "contact") {
     html = hero("Contact", "Open to opportunities, collaborations, and exciting game projects.") +
       '<section class="coming-soon">' +
-      (CONFIG.email
-        ? '<p>Email me at <a href="mailto:' + esc(CONFIG.email) + '">' + esc(CONFIG.email) + "</a></p>" +
-          '<a class="btn btn--primary btn--page" href="mailto:' + esc(CONFIG.email) + '">Send an email</a>'
+      (CONFIG.email || CONFIG.phone
+        ? (CONFIG.email ? '<p>Email: <a href="mailto:' + esc(CONFIG.email) + '">' + esc(CONFIG.email) + "</a></p>" : "") +
+          (CONFIG.phone ? '<p>Phone: <a href="tel:' + esc(CONFIG.phone.replace(/[^+\d]/g, "")) + '">' + esc(CONFIG.phone) + "</a></p>" : "") +
+          (CONFIG.email ? '<a class="btn btn--primary btn--page" href="mailto:' + esc(CONFIG.email) + '">Send an email</a>' : "")
         : '<p class="coming-soon__badge">Coming Soon</p><p>Contact details will be added here shortly.</p>' +
           '<a class="btn btn--outline btn--page" href="' + SSP.url("index.html") + '">Back to Home</a>') +
       "</section>";
