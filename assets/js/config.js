@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
 
   // Phone number shown on the Contact page (with country code). Leave empty
   // to hide it.
-  phone: "+91 78966 95902",
+  phone: "+91 78926 95902",
 
   // Path to the resume PDF, relative to the site root,
   // e.g. "assets/docs/Sumit-SP-Resume.pdf". Leave empty until the file exists —
